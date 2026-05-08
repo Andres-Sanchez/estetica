@@ -1,0 +1,620 @@
+@charset "UTF-8";
+
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body::-webkit-scrollbar {
+    display: none;
+}
+
+body {
+    background-color: #f5f5dc;
+    font-family: "Playfair Display", serif;
+    scroll-behavior: smooth;
+}
+
+/* ancore */
+
+
+a {
+
+    color: rgb(255, 255, 255);
+    text-decoration: none;
+    transition: all 0.6s ease-in-out;
+}
+
+a:hover {
+    transition: all 0.6s ease-in-out;
+    color: hsl(180, 100%, 50%);
+    font-size: 1.1em;
+
+}
+
+/* End Anchor */
+
+
+/* Design System (comportamenti e stli ripetutti per container) */
+
+img[alt^="massaggio"] {
+    position: absolute;
+    top: -65px;
+    left: -65px;
+    width: 260px;
+    height: 200px;
+    border-radius: 12px;
+
+
+}
+
+img[alt^="spa"] {
+    width: 450px;
+    height: 450px;
+    border-radius: 12px;
+}
+
+.card {
+    max-width: 500px;
+    height: 480px;
+    background-color: #f5f5dc;
+    border-radius: 8px;
+    box-shadow: inset -10px 5px 17px 20px rgb(203 183 200 / 64%);
+    padding: 20px;
+    transition: all 0.6s ease-in-out;
+}
+
+.card:hover {
+    box-shadow: 15px -5px 13px 9px rgb(203 183 200 / 64%);
+    transform: scale(1);
+    transition: all 0.6s ease-in-out;
+
+}
+
+/* End Design System */
+
+
+/* Typography (testo h1 p span)*/
+
+li {
+    list-style: none;
+    font-size: 1em;
+}
+
+
+img[title^="loto"] {
+    width: 30px;
+    height: 30px;
+}
+
+.text_home_container>p::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0%;
+    height: 100%;
+    background-color: rgb(26, 194, 194);
+    z-index: -1;
+    transition: all 0.6s ease-in-out;
+}
+
+.text_home_container>p:hover::before {
+    width: 100%;
+    transition: all 0.6s ease-in-out;
+}
+
+.text_home_container>p {
+    width: 400px;
+    height: 100%;
+    font-size: 1.7em;
+    font-weight: italic;
+    color: #ffffff;
+    line-height: 1.2;
+    word-spacing: 3px;
+    position: relative;
+    overflow: hidden;
+    z-index: 0;
+    transition: all 0.6s ease-in-out;
+}
+
+.text_home_container>p:hover {
+    color: rgb(3, 3, 3);
+    padding: 10px;
+    border-radius: 10px;
+    transition: all 0.6s ease-in-out;
+}
+
+.text_home_container>span {
+
+    font-size: 9em;
+    text-transform: uppercase;
+    font-weight: bold;
+    color: #fff;
+    letter-spacing: 5px;
+}
+
+span[class^="img_container"] {
+    background-image: url('/img/CopertinaRelax.jpg');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+}
+
+
+.first_session>span {
+    font-size: 9em;
+    text-transform: uppercase;
+    font-weight: italic;
+    color: #3f2001;
+}
+
+
+.first_session .inner_text>h4 {
+    font-weight: 400;
+    font-size: 1.9em;
+    color: #3f2001;
+    text-transform: uppercase;
+    padding-bottom: 10px;
+}
+
+.first_session .inner_text>p {
+    font-size: 1.1em;
+    color: #3f2001;
+}
+
+/* End Typography */
+
+/* btn */
+
+.btn_container {
+    width: 250px;
+    height: 70px;
+    /* position: absolute;
+    right: 50px;
+    top: 20px; */
+    /* c'è stato un problema di specificita quindi le prorieta ho dovuto applicarle dirette */
+}
+
+.btn::before {
+    content: "";
+    position: absolute;
+    /* 	Permette il posizionamento libero nel bottone */
+    bottom: 0;
+    /*  	Inizio dell’effetto dal basso  */
+    left: 0;
+    /*Allinea a sinistra */
+    width: 100%;
+    /* 	Copre tutta la larghezza */
+    height: 0%;
+    /* parte da “vuoto” (nessun riempimento visibile).
+   Al hover, aumentiamo l’altezza a 100% per creare l'effetto di riempimento verticale. */
+    background-color: #fff;
+    transition: all 0.6s ease-in-out;
+    z-index: -1;
+    /* Sta sotto al testo del bottone */
+}
+
+.btn:hover::before {
+    height: 100%;
+    transition: all 0.6s ease-in-out;
+}
+
+.btn {
+    font-family: "Playfair Display", serif;
+    width: 180px;
+    height: 35px;
+    border-radius: 15px;
+    border: 1px solid #fff;
+    color: #ffffff;
+    background-color: transparent;
+    position: relative;
+    top: -35px;
+    left: 1000px;
+    /* serve per il befeore che non prende gli elemnti con static */
+    overflow: hidden;
+    /* evita sbordamenti da parte del riempimento colore */
+    z-index: 0;
+    /* evitiamo problemi di sovrapposizione con il testo  */
+    cursor: pointer;
+    transition: all 0.6s ease-in-out;
+}
+
+
+.btn:hover {
+    color: #000;
+    border: 2px solid #fff;
+}
+
+.btn-card::before {
+    content: "";
+    position: absolute;
+    /* 	Permette il posizionamento libero nel bottone */
+    bottom: 0;
+    /*  	Inizio dell’effetto dal basso  */
+    left: 0;
+    /*Allinea a sinistra */
+    width: 100%;
+    /* 	Copre tutta la larghezza */
+    height: 0%;
+    /* parte da “vuoto” (nessun riempimento visibile).
+   Al hover, aumentiamo l’altezza a 100% per creare l'effetto di riempimento verticale. */
+    background-color: #3f2001;
+    transition: all 0.6s ease-in-out;
+    z-index: -1;
+    /* Sta sotto al testo del bottone */
+}
+
+.btn-card:hover::before {
+    height: 100%;
+    transition: all 0.6s ease-in-out;
+}
+
+.btn-card {
+    margin-top: 15px;
+    font-family: "Playfair Display", serif;
+    width: 110px;
+    height: 35px;
+    padding: 5px;
+    border-radius: 15px;
+    border: 1px solid #fff;
+    color: #3f2001;
+    background-color: #9ed1d3;
+    overflow: hidden;
+    z-index: 0;
+    cursor: pointer;
+    position: relative;
+    left: 230px;
+    bottom: 25px;
+    transition: all 0.6s ease-in-out;
+}
+
+.btn-card:hover {
+    color: #f5f5f5;
+    border: 2px solid #c9eee0;
+    background-color: #3f2001;
+}
+
+/* end btn */
+
+
+/* header  (si trova dentro il main per cuestione di visualizzazione)*/
+
+
+
+#main_hero .home_container #header_side {
+    position: relative;
+    padding-top: 10px;
+    max-width: 1366px;
+    height: 85px;
+    border-bottom: 1px solid rgba(235, 221, 221, 0.753);
+    background-color: #ccc;
+    opacity: 0.45;
+
+}
+
+
+
+
+#main_hero #header_side .sidebar_container {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+}
+
+#main_hero #header_side .sidebar_container #nav_sidebar {
+    margin-top: 10px;
+}
+
+#main_hero #header_side .sidebar_container #nav_sidebar ul {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+    text-align: center;
+}
+
+/* End header */
+
+/* Main */
+
+#main_hero .home_container {
+    position: relative;
+    width: auto;
+    height: 607px;
+    background-image: url('/img/massage_stone_big.jpg');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+}
+
+
+#main_hero .text_home_container {
+
+    padding: 0 30px;
+    background-color: #ccc;
+}
+
+#main_hero #session_introduction {
+    background-color: #ccc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 0 20px;
+    margin-top: 150px;
+}
+
+#main_hero #session_introduction .first_session {
+    padding: 0 20px;
+    margin-left: 20px;
+    position: relative;
+}
+
+#main_hero #session_introduction .first_session span .img_container {
+    background-image: url('/img/CopertinaRelax.jpg');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: 90% 75%;
+    border-radius: 12px;
+    width: 400px;
+    height: 120px;
+    margin-left: 80px;
+
+}
+
+#main_hero #session_introduction .first_session span .img_container span[title] {
+    display: inline-block;
+    transform: translate(430px, -45px);
+}
+
+#main_hero #session_introduction .first_session span:nth-child(3) {
+    margin-left: 80px;
+}
+
+
+#main_hero #session_introduction .first_session .inner_text {
+    position: absolute;
+    right: -70px;
+    top: 350px;
+}
+
+#main_hero #session_introduction .second_session {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: row;
+    margin-top: 200px;
+    gap: 10px;
+    padding: 0 20px;
+}
+
+#main_hero #session_introduction .second_session .container_img_session2 {
+    position: relative;
+    /*  margin-left: 100px; */
+    transform: translateX(100px);
+
+}
+
+#main_hero #session_introduction .second_session .container_text_session2 {
+    transform: translateX(50px);
+    padding-left: 100px;
+}
+
+#main_hero #session_introduction .second_session .container_text_session2>h4 {
+    font-weight: 400;
+    font-size: 2em;
+    color: #3f2001;
+    text-transform: uppercase;
+    padding-bottom: 10px;
+}
+
+#main_hero #session_introduction .second_session .container_text_session2>p {
+    color: #3f2001;
+    line-height: 1.2;
+}
+
+
+#main_hero #session_introduction .container_hidden_textscroll {
+    margin-top: 250px;
+
+    text-align: center;
+}
+
+#main_hero #session_introduction .container_hidden_textscroll h2 {
+    font-size: 2.4em;
+    text-transform: uppercase;
+    font-weight: lighter;
+    opacity: 0.45;
+    transform: scaleX(1.2);
+}
+
+#main_hero #session_introduction .container_hidden_textscroll .line_container {
+    height: 1.2px;
+    width: 30px;
+    border-radius: 12px;
+    background-color: #3f2001;
+    margin-top: 20px;
+    margin-left: 340px;
+    transform: translateY(14px);
+}
+
+/* Our Service */
+
+#main_hero #ourService {
+    margin-top: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    gap: 40px;
+}
+
+#main_hero #ourService .text_title h2 {
+    font-size: 4em;
+    font-weight: lighter;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    color: #3f2001;
+
+}
+
+#main_hero #ourService .text_title p {
+    font-size: 1em;
+    font-weight: 600;
+    color: #3f2001;
+}
+
+#main_hero #ourService .card_container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* card è su */
+#main_hero #ourService .card_container .card .card_title {
+    font-size: 1.8em;
+    text-transform: uppercase;
+    font-weight: lighter;
+    margin-right: 240px;
+    color: #3f2001;
+}
+
+#main_hero #ourService .card_container .card .card_title .spaziatura_text_down {
+    margin-right: 5px;
+    margin-left: 15px;
+}
+
+#main_hero #ourService .card_container .card .card_title .spaziatura_text_up {
+    margin-right: 270px;
+}
+
+#main_hero #ourService .card_container .card .card_title .spaziatura_text_down_special {
+    margin-right: 50px;
+}
+
+#main_hero #ourService .card_container .card .line_divider {
+    height: 1px;
+    width: 320px;
+    background-color: #4b3621;
+    margin: 10px;
+
+}
+
+#main_hero #ourService .card_container .card p {
+    font-weight: 600;
+    color: #3f2001;
+    text-align: center;
+    font-size: 0.9em;
+}
+
+#main_hero #ourService .card_container .card .card_inner_testi {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    flex-direction: column;
+    margin-top: 20px;
+    position: absolute;
+}
+
+
+
+#main_hero #ourService .card_container .card .card_inner_testi span {
+    color: #3f2001;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+#main_hero #ourService .card_container .card .card_inner_testi .cost {
+    position: relative;
+    right: -330px;
+    bottom: 25px;
+    width: 50px;
+    height: 25px;
+    background-color: #ca7b67;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: lighter;
+    /*  transform: translate(-200px); */
+}
+
+#main_hero #ourService .card_container .card .card_inner_testi .cost2e3 {
+    position: relative;
+    right: -300px;
+    bottom: 25px;
+    width: 50px;
+    height: 25px;
+    background-color: #dfa4d0;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: lighter;
+}
+
+#main_hero #ourService .card_container .card .card_inner_testi .cost1e6 {
+    position: relative;
+    right: -250px;
+    bottom: 25px;
+    width: 50px;
+    height: 25px;
+    background-color: #93c4d3;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: lighter;
+}
+
+#main_hero #ourService .card_container .card .card_inner_testi .line_divider_dotted_1e6 {
+    display: flex;
+    height: 1px;
+    width: 120px;
+    border: 1px dotted #3f2001;
+    padding-right: 1px;
+    transform: translate(100px, -10px);
+}
+
+#main_hero #ourService .card_container .card .card_inner_testi .line_divider_dotted_2e3 {
+    display: flex;
+    height: 1px;
+    width: 60px;
+    border: 1px dotted #3f2001;
+    padding-right: 1px;
+    transform: translate(220px, -10px);
+}
+
+#main_hero #ourService .card_container .card .card_inner_testi .line_divider_dotted_4 {
+    display: flex;
+    height: 1px;
+    width: 100px;
+    border: 1px dotted #3f2001;
+    padding-right: 1px;
+    transform: translate(210px, -10px);
+}
+
+#main_hero #ourService .card_container .card .card_inner_testi .line_divider_dotted_5e7 {
+    display: flex;
+    height: 1px;
+    width: 50px;
+    border: 1px dotted #3f2001;
+    padding-right: 1px;
+    transform: translate(270px, -10px);
+}
+
+#main_hero #ourService .card_container .card .card_inner_testi .line_divider_dotted_8e9 {
+    display: flex;
+    height: 1px;
+    width: 100px;
+    border: 1px dotted #3f2001;
+    padding-right: 1px;
+    transform: translate(210px, -10px);
+}
+
+/* End Main */
