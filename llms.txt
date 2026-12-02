@@ -1,0 +1,19 @@
+# Kalm Moments
+
+> A premium spa and wellness website concept designed and developed by Andres Sanchez.
+
+Kalm Moments is a responsive front-end website template
+featuring natural aesthetics, scroll animations, treatment
+pricing and a simulated booking experience.
+
+This website is a demonstration project.
+No real bookings or payments are processed.
+
+## Website
+
+- [Kalm Moments](https://kalm.andressdev.com/): Official project homepage.
+- [Sitemap](https://kalm.andressdev.com/sitemap.xml): Website page index.
+
+## Developer
+
+- [Andres Sanchez](https://andressdev.com/): Front-end developer portfolio.
